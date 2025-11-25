@@ -5,3 +5,4 @@ tqdm
 flask       # optional for later UI
 reportlab   # optional for PDF
 python-evtx # optional later for Windows evtx parsing
+python-mft
