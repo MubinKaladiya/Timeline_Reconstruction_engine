@@ -1,0 +1,7 @@
+pandas
+python-dateutil
+exifread
+tqdm
+flask       # optional for later UI
+reportlab   # optional for PDF
+python-evtx # optional later for Windows evtx parsing
