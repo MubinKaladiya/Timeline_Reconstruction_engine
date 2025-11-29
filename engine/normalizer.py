@@ -83,7 +83,7 @@ def normalize_event(event):
     # FILE SYSTEM
 
     elif src == "filesystem":
-        e["action"] = event["details"]["event"]
+        e["action"] = event["type"]
         e["message"] = event["details"]["path"]
 
     # IMAGES

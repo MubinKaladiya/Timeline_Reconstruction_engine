@@ -4,52 +4,58 @@ from datetime import datetime, timezone
 def parse_filesystem(folder_path):
     events = []
 
-    for root, dirs, files in os.walk(folder_path):
-        for file in files:
-            filepath = os.path.join(root, file)
+    if not os.path.isdir(folder_path):
+        return events
+    
+    for filename in os.listdir(folder_path):
+        full = os.path.join(folder_path, filename)
 
-            try:
-                stats = os.stat(filepath)
+        if not os.path.isfile(full):
+            continue
 
-                # Convert timestamps into datetime UTC
-                created = datetime.fromtimestamp(stats.st_ctime, tz=timezone.utc)
-                modified = datetime.fromtimestamp(stats.st_mtime, tz=timezone.utc)
-                accessed = datetime.fromtimestamp(stats.st_atime, tz=timezone.utc)
+        try:
+            # Windows timestamps are UNIX seconds
+            created = os.path.getctime(full)   # creation time
+            modified = os.path.getmtime(full)  # modification
+            accessed = os.path.getatime(full)  # last access
 
-                # CREATED event
-                events.append({
-                    "ts": created,
-                    "source": "filesystem",
-                    "type": "created",
-                    "details": {
-                        "file": file,
-                        "path": filepath
-                    }
-                })
+            # Convert to UTC datetime
+            dt_created  = datetime.fromtimestamp(created, tz=timezone.utc)
+            dt_modified = datetime.fromtimestamp(modified, tz=timezone.utc)
+            dt_accessed = datetime.fromtimestamp(accessed, tz=timezone.utc)
 
-                # MODIFIED event
-                events.append({
-                    "ts": modified,
-                    "source": "filesystem",
-                    "type": "modified",
-                    "details": {
-                        "file": file,
-                        "path": filepath
-                    }
-                })
+            # Create THREE proper events
+            events.append({
+                "ts": dt_created,
+                "source": "filesystem",
+                "type": "created",
+                "details": {
+                    "path": full,
+                    "filename": filename,
+                }
+            })
 
-                # ACCESSED event
-                events.append({
-                    "ts": accessed,
-                    "source": "filesystem",
-                    "type": "accessed",
-                    "details": {
-                        "file": file,
-                        "path": filepath
-                    }
-                })
+            events.append({
+                "ts": dt_modified,
+                "source": "filesystem",
+                "type": "modified",
+                "details": {
+                    "path": full,
+                    "filename": filename,
+                }
+            })
 
-            except Exception as e:
-                print(f"[ERROR] Filesystem parse failed for {filepath}: {e}")
+            events.append({
+                "ts": dt_accessed,
+                "source": "filesystem",
+                "type": "accessed",
+                "details": {
+                    "path": full,
+                    "filename": filename,
+                }
+            })
+
+        except Exception as e:
+            print("[FILE ERROR]", full, e)
 
     return events
