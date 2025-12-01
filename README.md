@@ -28,7 +28,9 @@ This tool provides investigators with a consolidated view of user activity acros
 # Installation
 
 Clone the repository:
+
 git clone https://github.com/MubinKaladiya/Timeline_Reconstruction_engine.git
+
 cd Timeline_Reconstruction_engine
 
 Install dependencies:
