@@ -5,3 +5,42 @@ output/
 *.db
 *.evtx
 *.E01
+
+*.pyc
+*.pyo
+*.pyd
+
+
+# Build and dist
+build/
+dist/
+*.spec
+
+# Logs
+*.log
+
+# Output files from the timeline tool
+output/
+*.json
+*.txt
+*.xml
+
+# Evidence folder (optional — remove if you WANT to commit test samples)
+data/browser/*
+data/chats/*
+data/images/*
+data/filesystem/*
+data/logs/windows/*
+data/logs/linux/*
+
+# Do not ignore folder structure
+!data/
+!data/browser/
+!data/chats/
+!data/images/
+!data/filesystem/
+!data/logs/
+!data/logs/windows/
+!data/logs/linux/
+
+

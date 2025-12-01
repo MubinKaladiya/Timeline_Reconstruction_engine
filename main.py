@@ -110,13 +110,13 @@ def export_json(events, output_path):
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(events, f, indent=4, default=serializer)
 
-    print(f"[✓] Exported JSON timeline → {output_path}")
+    print(f"[OK] Exported JSON timeline -> {output_path}")
 
 def export_text(events, output_path):
     with open(output_path, "w", encoding="utf-8") as f:
         for e in events:
             f.write(f"{e['ts']} | {e['action']} | {e.get('actor')} | {e['source']} | {e['message']}\n")
-    print(f"[✓] Exported text timeline → {output_path}")
+    print(f"[OK] Exported text timeline -> {output_path}")
 
 def main():
     parser = argparse.ArgumentParser(description="Digital Forensics Timeline Engine")
@@ -171,7 +171,7 @@ def main():
                 continue
 
             filtered.append(e)
-        print(f"[✓] Filtered events: {len(filtered)} out of {len(timeline)}")
+        print(f"[OK] Filtered events: {len(filtered)} out of {len(timeline)}")
         timeline = filtered
 
     # Source Filtering
@@ -200,7 +200,7 @@ def main():
         timeline = [e for e in timeline if e["source"] in selected_sources]
 
 
-    print(f"[✓] Total unified timeline events: {len(timeline)}")
+    print(f"[OK] Total unified timeline events: {len(timeline)}")
 
     # Build output file paths
     json_path = os.path.join(args.output, "timeline.json")
